@@ -2183,7 +2183,7 @@ function renderLoans() {
     let tP = 0, tI = 0;
     loans.filter(l => l.status === 'Active').forEach(l => {
       tP += l.amount || 0;
-      const m = calcMonths(l.loanDate, localDate());
+      const m = calcMonths(l.loanDate, l.releaseDate || localDate());
       if (m !== null) tI += calcInterest(l.amount, l.rate, m);
     });
     const tpEl = $('lt-principal'), tiEl = $('lt-interest');
