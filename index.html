@@ -1202,8 +1202,9 @@ html[data-theme="light"] .cust-card { background: linear-gradient(145deg,#fff,#f
         <div id="lt-principal" style="font-family:'Manrope',sans-serif;font-size:17px;font-weight:700;color:var(--g1);margin-top:3px">₹0</div>
       </div>
       <div style="flex:1;background:var(--glass);border:1px solid var(--bd);border-radius:var(--rs);padding:10px 12px">
-        <div style="font-size:9px;color:var(--tx2);text-transform:uppercase;letter-spacing:.8px">Active Interest Till Date</div>
+        <div style="font-size:9px;color:var(--tx2);text-transform:uppercase;letter-spacing:.8px">Interest Till Date</div>
         <div id="lt-interest" style="font-family:'Manrope',sans-serif;font-size:17px;font-weight:700;color:var(--green);margin-top:3px">₹0</div>
+        <div id="lt-interest-pct" style="font-size:10px;color:var(--tx2);margin-top:2px;min-height:12px"></div>
       </div>
     </div>
     <div id="loan-list"></div>
@@ -2189,6 +2190,8 @@ function renderLoans() {
     const tpEl = $('lt-principal'), tiEl = $('lt-interest');
     if (tpEl) tpEl.textContent = inr(tP);
     if (tiEl) tiEl.textContent = inr(tI);
+    const pctEl = $('lt-interest-pct');
+    if (pctEl) pctEl.textContent = tP > 0 ? ((tI / tP) * 100).toFixed(2) + '% of principal' : '';
   }
   const el = $('loan-list');
 
