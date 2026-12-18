@@ -1204,7 +1204,6 @@ html[data-theme="light"] .cust-card { background: linear-gradient(145deg,#fff,#f
       <div style="flex:1;background:var(--glass);border:1px solid var(--bd);border-radius:var(--rs);padding:10px 12px">
         <div style="font-size:9px;color:var(--tx2);text-transform:uppercase;letter-spacing:.8px">Interest Till Date</div>
         <div id="lt-interest" style="font-family:'Manrope',sans-serif;font-size:17px;font-weight:700;color:var(--green);margin-top:3px">₹0</div>
-        <div id="lt-interest-pct" style="font-size:10px;color:var(--tx2);margin-top:2px;min-height:12px"></div>
       </div>
     </div>
     <div id="loan-list"></div>
@@ -1231,6 +1230,7 @@ html[data-theme="light"] .cust-card { background: linear-gradient(145deg,#fff,#f
       <div class="stat-box">
         <div class="stat-box-l">Interest Till Today</div>
         <div class="stat-box-v green" id="s-act-i">₹0</div>
+        <div id="s-act-i-pct" style="font-size:11px;color:var(--tx2)"></div>
       </div>
     </div>
     <div class="stat-grid" style="margin-bottom:6px">
@@ -2190,8 +2190,6 @@ function renderLoans() {
     const tpEl = $('lt-principal'), tiEl = $('lt-interest');
     if (tpEl) tpEl.textContent = inr(tP);
     if (tiEl) tiEl.textContent = inr(tI);
-    const pctEl = $('lt-interest-pct');
-    if (pctEl) pctEl.textContent = tP > 0 ? ((tI / tP) * 100).toFixed(2) + '% of principal' : '';
   }
   const el = $('loan-list');
 
@@ -2511,6 +2509,8 @@ function renderStats() {
   $('s-act-count').textContent = actLoans.length;
   $('s-act-p').textContent     = inr(actP);
   $('s-act-i').textContent     = inr(actI);
+  const actPctEl = $('s-act-i-pct');
+  if (actPctEl) actPctEl.textContent = actP > 0 ? ((actI / actP) * 100).toFixed(2) + '% of principal' : '';
   $('s-act-total').textContent = inr(actP + actI);
   $('s-act-rate').textContent  = actLoans.length ? (actSR / actLoans.length).toFixed(1) + '%' : '0%';
   $('s-act-nwt').textContent   = actNwt > 0 ? actNwt.toFixed(2) + ' g' : '—';
