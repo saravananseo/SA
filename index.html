@@ -1278,6 +1278,7 @@ html[data-theme="light"] .cust-card { background: linear-gradient(145deg,#fff,#f
       <div class="stat-box">
         <div class="stat-box-l">Interest Earned</div>
         <div class="stat-box-v gold" id="s-cl-i">₹0</div>
+        <div id="s-cl-i-pct" style="font-size:11px;color:var(--tx2)"></div>
       </div>
     </div>
     <div class="stat-grid" style="margin-bottom:14px">
@@ -2527,6 +2528,8 @@ function renderStats() {
   $('s-cl-count').textContent  = clLoans.length;
   $('s-cl-p').textContent      = inr(clP);
   $('s-cl-i').textContent      = inr(clI);
+  const clPctEl = $('s-cl-i-pct');
+  if (clPctEl) clPctEl.textContent = clP > 0 ? ((clI / clP) * 100).toFixed(2) + '% of principal' : '';
   $('s-cl-months').textContent = clMC ? (clM / clMC).toFixed(1) : '0';
   $('s-cl-rate').textContent   = clLoans.length ? (clSR / clLoans.length).toFixed(1) + '%' : '0%';
 }
